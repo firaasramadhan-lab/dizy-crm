@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "./App.css";
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid #8064bd; outline-offset: 2px; }
+::selection { background: #e4d8f6; color: #38254e; }
+.year-setting select { width: 100%; border: 1px solid #ebe7ef; border-radius: 8px; background: #fff; padding: 8px; color: #48414f; font-size: 11px; }
