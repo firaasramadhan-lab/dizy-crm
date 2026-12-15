@@ -118,6 +118,15 @@ Status sumber dari spreadsheet tidak dipakai karena aturan datanya ambigu. Admin
 
 Pada Supabase Dashboard, gunakan **Database → Backups** untuk backup database sesuai paket Supabase, dan/atau ekspor tabel penting sebagai CSV melalui **Table Editor**. Simpan file backup di lokasi privat dengan akses terbatas. Jangan menaruh ekspor berisi data asli ke repository atau folder `sample-data`.
 
+## Ekspor database pelanggan ke Excel
+
+1. Buka halaman **Pelanggan**.
+2. Gunakan pencarian dan filter status, workshop, atau lokasi jika hanya ingin mengekspor segmen tertentu.
+3. Tekan **Ekspor Excel**.
+4. File `.xls` kompatibel Microsoft Excel/LibreOffice akan diunduh dengan nama berisi tanggal ekspor.
+
+Kolom yang diekspor: nama, nomor telepon E.164, status, persetujuan WhatsApp, catatan, dan tanggal ditambahkan. Ekspor hanya memuat pelanggan yang terlihat pada filter saat ini. Jangan unggah file hasil ekspor ke repository atau folder `sample-data`.
+
 ## PWA dan perangkat tim
 
 Pada browser seluler yang mendukung PWA, buka situs GitHub Pages lalu gunakan menu browser **Tambahkan ke layar utama / Install app**. Data dibaca dari project Supabase yang sama; tiap orang harus login dari akunnya sendiri. Koneksi internet diperlukan untuk membaca dan menyimpan data.
@@ -125,3 +134,5 @@ Pada browser seluler yang mendukung PWA, buka situs GitHub Pages lalu gunakan me
 ## Batasan versi awal
 
 Versi ini menyediakan login email/password, dashboard ringkasan, daftar pelanggan dan detail riwayat, pembuatan workshop, impor CSV/XLSX, template dasar, antrean WhatsApp manual, pengaturan role dan tahun status. Ekspor CSV, filter status/workshop/lokasi, edit pelanggan/workshop lengkap, penentuan status aktual sebagai view SQL, dan undangan dari dalam aplikasi perlu dilanjutkan/diverifikasi sebelum dianggap tersedia. Undangan lewat Supabase Dashboard adalah jalur yang dipilih untuk menjaga aplikasi tetap statis dan tidak membocorkan kredensial server.
+
+Versi ini juga menyediakan ekspor database pelanggan ke file Excel berdasarkan pencarian dan filter aktif.

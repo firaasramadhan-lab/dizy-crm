@@ -6,6 +6,7 @@ import Papa from 'papaparse'
 import { readSheet } from 'read-excel-file/browser'
 import { supabase, supabaseConfigured, type Customer, type Workshop } from './lib/supabase'
 import { normalizePhone, suggestMapping, validateImportRows, type ImportRow } from './lib/import-utils'
+import { downloadCustomerExcel } from './lib/export-excel'
 import './App.css'
 
 type Profile = { id: string; nama: string; role: 'admin' | 'staff' }
@@ -133,13 +134,23 @@ function CustomersPage() {
     setNotice(error ? 'Penghapusan ditolak. Pastikan Anda memiliki akses admin.' : 'Pelanggan dihapus.')
     void reload()
   }
-  const exportCsv = () => {
-    const csv = Papa.unparse(visible.map((row) => ({ nama: row.nama, phone_e164: row.phone_e164, status: statusById[row.id] ?? 'Belum pernah', consent_whatsapp: row.consent_whatsapp, catatan: row.catatan })))
-    const url = URL.createObjectURL(new Blob(['\\ufeff', csv], { type: 'text/csv;charset=utf-8' }))
-    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'dizy-pelanggan.csv'; anchor.click(); URL.revokeObjectURL(url)
+  const exportCustomers = () => {
+    if (!visible.length) {
+      setNotice('Tidak ada pelanggan yang cocok untuk diekspor.')
+      return
+    }
+    downloadCustomerExcel(visible.map((row) => ({
+      nama: row.nama,
+      phone_e164: row.phone_e164,
+      status: statusById[row.id] ?? 'Belum pernah',
+      consent_whatsapp: row.consent_whatsapp,
+      catatan: row.catatan,
+      created_at: formatDate(row.created_at.slice(0, 10)),
+    })))
+    setNotice(`${visible.length} pelanggan berhasil diekspor ke file Excel.`)
   }
   return <>
-    <div className="page-heading"><div><span className="eyebrow">HUBUNGAN YANG BERARTI</span><h1>Pelanggan</h1><p>Kenali dan rawat setiap relasi komunitasmu.</p></div><div className="heading-actions"><button className="button secondary" onClick={exportCsv}><ArrowDownToLine size={15} /> Ekspor CSV</button><button className="button primary" onClick={startAdd}><Plus size={17} /> Tambah pelanggan</button></div></div>
+    <div className="page-heading"><div><span className="eyebrow">HUBUNGAN YANG BERARTI</span><h1>Pelanggan</h1><p>Kenali dan rawat setiap relasi komunitasmu.</p></div><div className="heading-actions"><button className="button secondary" onClick={exportCustomers}><ArrowDownToLine size={15} /> Ekspor Excel</button><button className="button primary" onClick={startAdd}><Plus size={17} /> Tambah pelanggan</button></div></div>
     {notice && <div className="alert info">{notice}<button className="alert-close" onClick={() => setNotice('')}><X size={15} /></button></div>}
     <section className="panel table-panel"><div className="table-toolbar"><div className="search-box"><Search size={16} /><input placeholder="Cari nama atau nomor telepon…" value={query} onChange={(event) => setQuery(event.target.value)} /></div><div className="filter-row"><select aria-label="Filter status" value={filterStatus} onChange={(event) => setFilterStatus(event.target.value)}><option value="">Semua status</option>{['Baru', 'Aktif', 'Lama', 'Belum pernah'].map((status) => <option key={status}>{status}</option>)}</select><select aria-label="Filter workshop" value={filterWorkshop} onChange={(event) => setFilterWorkshop(event.target.value)}><option value="">Semua workshop</option>{workshopOptions.map((item) => <option key={item}>{item}</option>)}</select><select aria-label="Filter lokasi" value={filterLocation} onChange={(event) => setFilterLocation(event.target.value)}><option value="">Semua lokasi</option>{locationOptions.map((item) => <option key={item}>{item}</option>)}</select></div><span className="record-count">{visible.length} pelanggan</span></div>
       {loading ? <div className="loading-state">Memuat data pelanggan…</div> : visible.length ? <div className="table-scroll"><table><thead><tr><th>NAMA PELANGGAN</th><th>NOMOR TELEPON</th><th>STATUS</th><th>IZIN WHATSAPP</th><th>DITAMBAHKAN</th><th>AKSI</th></tr></thead><tbody>{visible.map((row) => <tr key={row.id}><td><NavLink className="customer-cell" to={`/customers/${row.id}`}><span className="table-avatar">{row.nama.slice(0, 1).toUpperCase()}</span><b>{row.nama}</b></NavLink></td><td>+{row.phone_e164}</td><td><span className={`status-pill ${statusById[row.id] === 'Aktif' ? 'status-green' : statusById[row.id] === 'Baru' ? 'status-purple' : statusById[row.id] === 'Lama' ? 'status-gray' : 'status-peach'}`}>{statusById[row.id] ?? 'Belum pernah'}</span></td><td><span className={`status-pill ${row.consent_whatsapp ? 'status-green' : 'status-gray'}`}><i />{row.consent_whatsapp ? 'Disetujui' : 'Belum ada'}</span></td><td>{formatDate(row.created_at.slice(0, 10))}</td><td><div className="row-actions"><button className="text-action" onClick={() => startEdit(row)}>Ubah</button><button className="text-action danger-action" onClick={() => void remove(row)}>Hapus</button></div></td></tr>)}</tbody></table></div> : <EmptyState title="Belum ada pelanggan" detail="Tambahkan pelanggan atau impor data awal untuk memulai." />}
