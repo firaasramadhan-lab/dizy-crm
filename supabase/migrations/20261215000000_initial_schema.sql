@@ -1,4 +1,6 @@
 -- Dizy CRM — jalankan seluruh file ini di Supabase SQL Editor.
+-- Keamanan: project harus mematikan pendaftaran publik di Auth settings.
+-- Jangan mengandalkan anon key sebagai kontrol admin; tabel bisnis dilindungi RLS.
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (

@@ -136,3 +136,7 @@ Pada browser seluler yang mendukung PWA, buka situs GitHub Pages lalu gunakan me
 Versi ini menyediakan login email/password, dashboard ringkasan, daftar pelanggan dan detail riwayat, pembuatan workshop, impor CSV/XLSX, template dasar, antrean WhatsApp manual, pengaturan role dan tahun status. Ekspor CSV, filter status/workshop/lokasi, edit pelanggan/workshop lengkap, penentuan status aktual sebagai view SQL, dan undangan dari dalam aplikasi perlu dilanjutkan/diverifikasi sebelum dianggap tersedia. Undangan lewat Supabase Dashboard adalah jalur yang dipilih untuk menjaga aplikasi tetap statis dan tidak membocorkan kredensial server.
 
 Versi ini juga menyediakan ekspor database pelanggan ke file Excel berdasarkan pencarian dan filter aktif.
+
+**Status project saat terakhir diverifikasi:** skema dan RLS sudah ada di project Supabase yang ditautkan; endpoint Auth masih melaporkan pendaftaran publik aktif. Matikan opsi sign-up di Authentication → Settings sebelum mengundang tim. Belum ada akun Auth/profil tim pada pemeriksaan terakhir.
+
+Sebagai lapisan tambahan, migrasi terbaru hanya membuat profil CRM otomatis bagi user yang memiliki `invited_at` dari undangan Supabase. Ini bukan pengganti mematikan pendaftaran publik di Auth settings.
