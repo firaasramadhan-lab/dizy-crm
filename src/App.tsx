@@ -22,13 +22,29 @@ const rupiah = (value: number | null) => value == null ? 'Belum diatur' : new In
 const formatDate = (value: string) => new Date(`${value}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
 const currentTimeMs = () => Date.now()
 
-function LoginScreen({ onLogin }: { onLogin: (email: string, password: string) => Promise<void> }) {
+function LoginScreen({ onLogin, onPasswordReset }: { onLogin: (email: string, password: string) => Promise<void>; onPasswordReset: (email: string) => Promise<void> }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const submit = async (event: FormEvent) => { event.preventDefault(); setBusy(true); setError(''); try { await onLogin(email, password) } catch (e) { setError(e instanceof Error ? e.message : 'Tidak dapat masuk. Periksa kembali akun Anda.') } finally { setBusy(false) } }
-  return <main className="login-page"><div className="login-art"><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="art-copy"><span className="eyebrow">RUANG KERJA TIM</span><h1>Merawat hubungan,<br /><em>merangkai cerita.</em></h1><p>Semua relasi pelanggan dan perjalanan workshop dalam satu tempat.</p><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-bead bead-one"/><div className="art-bead bead-two"/><div className="art-bead bead-three"/></div><span className="login-foot">CRM untuk komunitas kreatif</span></div><div className="login-form-wrap"><form className="login-form" onSubmit={submit}><span className="eyebrow">SELAMAT DATANG KEMBALI</span><h2>Masuk ke akun</h2><p className="muted">Gunakan akun tim yang sudah diundang admin.</p><label>Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" /></label><label>Kata sandi<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Masukkan kata sandi" /></label>{error && <div className="alert error">{error}</div>}<button className="button primary full" disabled={busy}>{busy ? 'Memeriksa akun…' : 'Masuk'}<ArrowUpRight size={17} /></button><div className="secure-note"><ShieldCheck size={16} /> Akses khusus anggota tim dizy.id</div></form></div></main>
+  const resetPassword = async () => { setBusy(true); setError(''); setNotice(''); try { await onPasswordReset(email); setNotice('Jika akun undangan cocok, tautan untuk mengatur kata sandi akan dikirim ke email tersebut.') } catch (e) { setError(e instanceof Error ? e.message : 'Tautan pengaturan kata sandi tidak dapat dikirim.') } finally { setBusy(false) } }
+  return <main className="login-page"><div className="login-art"><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="art-copy"><span className="eyebrow">RUANG KERJA TIM</span><h1>Merawat hubungan,<br /><em>merangkai cerita.</em></h1><p>Semua relasi pelanggan dan perjalanan workshop dalam satu tempat.</p><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-bead bead-one"/><div className="art-bead bead-two"/><div className="art-bead bead-three"/></div><span className="login-foot">CRM untuk komunitas kreatif</span></div><div className="login-form-wrap"><form className="login-form" onSubmit={submit}><span className="eyebrow">SELAMAT DATANG KEMBALI</span><h2>Masuk ke akun</h2><p className="muted">Gunakan akun tim yang sudah diundang admin.</p><label>Email<input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" /></label><label>Kata sandi<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Masukkan kata sandi" /></label>{error && <div className="alert error">{error}</div>}{notice && <div className="alert info">{notice}</div>}<button className="button primary full" disabled={busy}>{busy ? 'Memeriksa akun…' : 'Masuk'}<ArrowUpRight size={17} /></button><button type="button" className="text-link" disabled={busy || !email.trim()} onClick={() => void resetPassword()}>Belum punya atau lupa kata sandi? Atur ulang lewat email</button><div className="secure-note"><ShieldCheck size={16} /> Akses khusus anggota tim dizy.id</div></form></div></main>
+}
+
+function PasswordRecoveryScreen({ onSave, onComplete }: { onSave: (password: string) => Promise<void>; onComplete: () => void }) {
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    if (password !== confirm) { setError('Konfirmasi kata sandi belum sama.'); return }
+    setBusy(true); setError('')
+    try { await onSave(password); onComplete() } catch (e) { setError(e instanceof Error ? e.message : 'Kata sandi tidak dapat diperbarui.') } finally { setBusy(false) }
+  }
+  return <main className="login-page"><div className="login-art"><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="art-copy"><span className="eyebrow">AKUN TIM DIZY.ID</span><h1>Satu langkah lagi,<br /><em>lalu mulai bekerja.</em></h1><p>Buat kata sandi baru untuk mengakses ruang kerja CRM.</p></div><span className="login-foot">CRM untuk komunitas kreatif</span></div><div className="login-form-wrap"><form className="login-form" onSubmit={(event) => void submit(event)}><span className="eyebrow">PENGATURAN AKUN</span><h2>Buat kata sandi</h2><p className="muted">Gunakan sedikitnya 8 karakter.</p><label>Kata sandi baru<input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} /></label><label>Ulangi kata sandi<input type="password" autoComplete="new-password" minLength={8} required value={confirm} onChange={(e) => setConfirm(e.target.value)} /></label>{error && <div className="alert error">{error}</div>}<button className="button primary full" disabled={busy}>{busy ? 'Menyimpan…' : 'Simpan kata sandi'}<ArrowUpRight size={17} /></button></form></div></main>
 }
 
 function AppShell({ profile, onLogout }: { profile: Profile; onLogout: () => void }) {
@@ -323,6 +339,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
 function Root() {
   const [session, setSession] = useState<{ user: { id: string; email?: string } } | null>(null)
   const [authReady, setAuthReady] = useState(false)
+  const [passwordRecovery, setPasswordRecovery] = useState(() => window.location.hash.includes('type=recovery'))
   const [profile, setProfile] = useState<Profile | null>(null)
   const [profileLoadedFor, setProfileLoadedFor] = useState('')
   useEffect(() => {
@@ -331,7 +348,10 @@ function Root() {
     void supabase.auth.getSession().then(({ data }) => {
       if (active) { setSession(data.session); setAuthReady(true) }
     })
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, current) => setSession(current))
+    const { data: listener } = supabase.auth.onAuthStateChange((event, current) => {
+      setSession(current)
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true)
+    })
     return () => { active = false; listener.subscription.unsubscribe() }
   }, [])
   useEffect(() => {
@@ -350,10 +370,26 @@ function Root() {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw error
   }
+  const requestPasswordReset = async (email: string) => {
+    if (!supabase) throw new Error('Supabase belum dikonfigurasi.')
+    const redirectTo = `${window.location.origin}${window.location.pathname}`
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo })
+    if (error) throw error
+  }
+  const updatePassword = async (password: string) => {
+    if (!supabase) throw new Error('Supabase belum dikonfigurasi.')
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) throw error
+  }
+  const completePasswordRecovery = () => {
+    setPasswordRecovery(false)
+    window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`)
+  }
   const logout = async () => { await supabase?.auth.signOut() }
   if (!supabaseConfigured) return <div className="setup-screen"><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="setup-card"><span className="setup-symbol"><Settings size={25} /></span><span className="eyebrow">LANGKAH PERTAMA</span><h1>Hubungkan ruang kerjamu</h1><p>Aplikasi sudah siap. Buat project Supabase, lalu tambahkan URL dan anon key ke file <b>.env</b> lokal. Panduan lengkap tersedia di README.</p><div className="setup-check"><Check size={16} /> File konfigurasi rahasia diabaikan Git</div><div className="setup-check"><Check size={16} /> Key service_role tidak digunakan frontend</div></div><span className="setup-foot">dizy.id · CRM untuk komunitas kreatif</span></div>
-  if (!authReady || (session && profileLoadedFor !== session.user.id)) return <div className="loading-screen">Memuat ruang kerja dizy.id…</div>
-  if (!session) return <LoginScreen onLogin={login} />
+  if (!authReady || (session && !passwordRecovery && profileLoadedFor !== session.user.id)) return <div className="loading-screen">Memuat ruang kerja dizy.id…</div>
+  if (passwordRecovery) return <PasswordRecoveryScreen onSave={updatePassword} onComplete={completePasswordRecovery} />
+  if (!session) return <LoginScreen onLogin={login} onPasswordReset={requestPasswordReset} />
   if (!profile) return <div className="setup-screen"><div className="setup-card"><span className="setup-symbol"><ShieldCheck size={25} /></span><span className="eyebrow">AKSES BELUM AKTIF</span><h1>Akun belum terdaftar di tim</h1><p>Akun ini belum memiliki profil CRM. Minta admin memeriksa undangan dan profiles di Supabase.</p><button className="button secondary" onClick={() => void logout()}>Keluar</button></div></div>
   return <AppShell profile={profile} onLogout={() => void logout()} />
 }
