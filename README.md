@@ -137,6 +137,4 @@ Versi ini menyediakan login email/password, dashboard ringkasan, daftar pelangga
 
 Versi ini juga menyediakan ekspor database pelanggan ke file Excel berdasarkan pencarian dan filter aktif.
 
-**Status project saat terakhir diverifikasi:** skema dan RLS sudah ada di project Supabase yang ditautkan; endpoint Auth masih melaporkan pendaftaran publik aktif. Matikan opsi sign-up di Authentication → Settings sebelum mengundang tim. Belum ada akun Auth/profil tim pada pemeriksaan terakhir.
-
-Sebagai lapisan tambahan, migrasi terbaru hanya membuat profil CRM otomatis bagi user yang memiliki `invited_at` dari undangan Supabase. Ini bukan pengganti mematikan pendaftaran publik di Auth settings.
+**Status project saat terakhir diverifikasi:** skema dan RLS sudah ada di project Supabase yang ditautkan; pendaftaran publik telah dimatikan dan URL Auth diarahkan ke GitHub Pages CRM. Belum ada akun Auth/profil tim pada pemeriksaan terakhir. Undang anggota lewat Supabase Dashboard; profil CRM otomatis dibuat sebagai `staff` hanya untuk user yang benar-benar diundang. Jadikan admin pertama melalui langkah SQL di atas.
