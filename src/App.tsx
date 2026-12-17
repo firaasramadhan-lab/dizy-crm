@@ -57,7 +57,7 @@ function AppShell({ profile, onLogout }: { profile: Profile; onLogout: () => voi
   const location = useLocation()
   const [mobileMenu, setMobileMenu] = useState(false)
   const title = menu.find((item) => item.to === location.pathname)?.label ?? (location.pathname.startsWith('/customers/') ? 'Detail pelanggan' : 'Pengaturan')
-  return <div className="app-shell"><aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="workspace-chip"><span className="workspace-avatar">d</span><span><b>dizy.id workshop</b><small>Ruang kerja tim</small></span><ChevronDown size={15} /></div><div className="nav-caption">MENU UTAMA</div><nav>{menu.map(({ to, label, icon: Icon, end }) => <NavLink key={to} to={to} end={end} onClick={() => setMobileMenu(false)} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span>{label === 'WhatsApp' && <span className="nav-count">•</span>}</NavLink>)}</nav><div className="sidebar-bottom"><NavLink to="/settings" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={() => setMobileMenu(false)}><Settings size={18} /><span>Pengaturan</span></NavLink><div className="sidebar-help"><div className="help-icon"><CircleHelp size={18} /></div><b>Perlu bantuan?</b><p>Panduan singkat untuk tim dizy.id.</p><button onClick={() => window.open('https://supabase.com/docs', '_blank', 'noopener,noreferrer')}>Buka panduan <ArrowUpRight size={13} /></button></div><div className="user-card"><div className="user-avatar">{profile.nama.slice(0, 1).toUpperCase()}</div><span className="user-info"><b>{profile.nama}</b><small>{profile.role === 'admin' ? 'Administrator' : 'Anggota tim'}</small></span><button aria-label="Keluar" className="icon-button" onClick={onLogout}><LogOut size={17} /></button></div></div></aside><main className="main-area"><header className="topbar"><button className="mobile-toggle icon-button" aria-label="Buka menu" onClick={() => setMobileMenu(!mobileMenu)}><Menu size={20} /></button><div className="breadcrumb">Ruang kerja <span>/</span> <b>{title}</b></div><div className="top-actions"><span className="today-label">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><button className="icon-button notification" aria-label="Notifikasi"><Bell size={18} /><i /></button><div className="top-avatar">{profile.nama.slice(0, 1).toUpperCase()}</div></div></header><div className="page-content"><Routes><Route path="/" element={<Dashboard profile={profile} />} /><Route path="/customers" element={<CustomersPage />} /><Route path="/customers/:id" element={<CustomerDetail />} /><Route path="/workshops" element={<WorkshopsPage />} /><Route path="/import" element={<ImportPage />} /><Route path="/whatsapp" element={<WhatsAppPage profile={profile} />} /><Route path="/settings" element={<SettingsPage profile={profile} />} /></Routes><footer className="page-footer"><span>© {new Date().getFullYear()} dizy.id</span><span>Merangkai pengalaman yang berarti <Sparkles size={13} /></span></footer></div></main>{mobileMenu && <button className="scrim" aria-label="Tutup menu" onClick={() => setMobileMenu(false)} />}</div>
+  return <div className="app-shell"><aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="workspace-chip"><span className="workspace-avatar">d</span><span><b>dizy.id workshop</b><small>Ruang kerja tim</small></span><ChevronDown size={15} /></div><div className="nav-caption">MENU UTAMA</div><nav>{menu.map(({ to, label, icon: Icon, end }) => <NavLink key={to} to={to} end={end} onClick={() => setMobileMenu(false)} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span>{label === 'WhatsApp' && <span className="nav-count">•</span>}</NavLink>)}</nav><div className="sidebar-bottom"><NavLink to="/settings" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={() => setMobileMenu(false)}><Settings size={18} /><span>Pengaturan</span></NavLink><div className="sidebar-help"><div className="help-icon"><CircleHelp size={18} /></div><b>Perlu bantuan?</b><p>Panduan singkat untuk tim dizy.id.</p><button onClick={() => window.open('https://supabase.com/docs', '_blank', 'noopener,noreferrer')}>Buka panduan <ArrowUpRight size={13} /></button></div><div className="user-card"><div className="user-avatar">{profile.nama.slice(0, 1).toUpperCase()}</div><span className="user-info"><b>{profile.nama}</b><small>{profile.role === 'admin' ? 'Administrator' : 'Anggota tim'}</small></span><button aria-label="Keluar" className="icon-button" onClick={onLogout}><LogOut size={17} /></button></div></div></aside><main className="main-area"><header className="topbar"><button className="mobile-toggle icon-button" aria-label="Buka menu" onClick={() => setMobileMenu(!mobileMenu)}><Menu size={20} /></button><div className="breadcrumb">Ruang kerja <span>/</span> <b>{title}</b></div><div className="top-actions"><span className="today-label">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><button className="icon-button notification" aria-label="Notifikasi"><Bell size={18} /><i /></button><div className="top-avatar">{profile.nama.slice(0, 1).toUpperCase()}</div></div></header><div className="page-content"><Routes><Route path="/" element={<Dashboard profile={profile} />} /><Route path="/customers" element={<CustomersPage />} /><Route path="/customers/:id" element={<CustomerDetail />} /><Route path="/workshops" element={<WorkshopsPage profile={profile} />} /><Route path="/import" element={<ImportPage />} /><Route path="/whatsapp" element={<WhatsAppPage profile={profile} />} /><Route path="/settings" element={<SettingsPage profile={profile} />} /></Routes><footer className="page-footer"><span>© {new Date().getFullYear()} dizy.id</span><span>Merangkai pengalaman yang berarti <Sparkles size={13} /></span></footer></div></main>{mobileMenu && <button className="scrim" aria-label="Tutup menu" onClick={() => setMobileMenu(false)} />}</div>
 }
 
 function Dashboard({ profile }: { profile: Profile }) {
@@ -183,7 +183,51 @@ function CustomersPage() {
 
 function CustomerDetail() { const location = useLocation(); const id = location.pathname.split('/').pop(); const [customer, setCustomer] = useState<Customer | null>(null); const [history, setHistory] = useState<Registration[]>([]); const [messages, setMessages] = useState<{ id: string; waktu: string; status: string; message_templates?: { nama: string } }[]>([]); useEffect(() => { const load = async () => { if (!supabase || !id) return; const [c, r, m] = await Promise.all([supabase.from('customers').select('*').eq('id', id).single(), supabase.from('registrations').select('id,workshops(*)').eq('customer_id', id), supabase.from('message_log').select('id,waktu,status,message_templates(nama)').eq('customer_id', id).order('waktu', { ascending: false })]); setCustomer(c.data); setHistory((r.data ?? []) as unknown as Registration[]); setMessages((m.data ?? []) as unknown as { id: string; waktu: string; status: string; message_templates?: { nama: string } }[]) }; void load() }, [id]); if (!customer) return <div className="loading-state">Memuat profil pelanggan…</div>; return <><div className="page-heading"><div><span className="eyebrow">PROFIL PELANGGAN</span><h1>{customer.nama}</h1><p>+{customer.phone_e164}</p></div><NavLink to="/customers" className="button secondary">Kembali ke pelanggan</NavLink></div><div className="detail-grid"><section className="panel"><h2>Informasi pelanggan</h2><dl className="detail-list"><div><dt>Nomor telepon</dt><dd>+{customer.phone_e164}</dd></div><div><dt>Persetujuan WhatsApp</dt><dd>{customer.consent_whatsapp ? 'Disetujui' : 'Belum ada persetujuan'}</dd></div><div><dt>Catatan</dt><dd>{customer.catatan || 'Belum ada catatan'}</dd></div></dl></section><section className="panel"><h2>Riwayat workshop</h2>{history.length ? history.map((entry) => <div className="history-row" key={entry.id}><CalendarDays size={18} /><span><b>{entry.workshops?.nama ?? 'Workshop'}</b><small>{entry.workshops?.tanggal ? formatDate(entry.workshops.tanggal) : ''}</small></span></div>) : <EmptyState title="Belum ada riwayat" detail="Pendaftaran workshop akan tampil di sini." />}</section><section className="panel"><h2>Riwayat pesan</h2>{messages.length ? messages.map((message) => <div className="history-row" key={message.id}><MessageCircle size={18} /><span><b>{message.message_templates?.nama ?? 'Pesan WhatsApp'}</b><small>{formatDate(message.waktu.slice(0, 10))} · {message.status}</small></span></div>) : <EmptyState title="Belum ada pesan" detail="Pesan yang dicatat akan tampil di sini." />}</section></div></> }
 
-function WorkshopsPage() { const [workshops, setWorkshops] = useState<Workshop[]>([]); const [query, setQuery] = useState(''); const [notice, setNotice] = useState(''); const [show, setShow] = useState(false); const [form, setForm] = useState({ nama: '', product: '', tanggal: '', lokasi: '', harga: '' }); const [busy, setBusy] = useState(false); const reload = async () => { if (!supabase) return; const { data } = await supabase.from('workshops').select('*').order('tanggal', { ascending: false }); setWorkshops(data ?? []) }; useEffect(() => { void reload() }, []); const save = async (event: FormEvent) => { event.preventDefault(); if (!supabase) return; setBusy(true); const { error } = await supabase.from('workshops').insert({ ...form, harga: form.harga ? Number(form.harga) : null }); setBusy(false); if (error) setNotice(error.message); else { setShow(false); setForm({ nama: '', product: '', tanggal: '', lokasi: '', harga: '' }); void reload() } }; const rows = workshops.filter((row) => `${row.nama} ${row.product} ${row.lokasi}`.toLowerCase().includes(query.toLowerCase())); return <><div className="page-heading"><div><span className="eyebrow">RUANG UNTUK BERKREASI</span><h1>Workshop</h1><p>Atur jadwal, produk, lokasi, dan biaya workshop.</p></div><button className="button primary" onClick={() => setShow(true)}><Plus size={17} /> Tambah workshop</button></div>{notice && <div className="alert error">{notice}</div>}<div className="search-box list-search"><Search size={16} /><input placeholder="Cari workshop, produk, lokasi…" value={query} onChange={(e) => setQuery(e.target.value)} /></div><div className="workshop-grid">{rows.map((row, index) => <article className="panel workshop-card" key={row.id}><div className={`workshop-art art-${index % 4}`}><span>{['✳', '◉', '✿', '✦'][index % 4]}</span><span className="art-label">WORKSHOP DIZY</span></div><div className="workshop-card-body"><span className="workshop-date"><CalendarDays size={14} /> {formatDate(row.tanggal)}</span><h2>{row.nama}</h2><p>{row.product || 'Produk belum diatur'}</p><div className="workshop-meta"><span>{row.lokasi || 'Lokasi belum diatur'}</span><b>{rupiah(row.harga)}</b></div></div></article>)}{!rows.length && <section className="panel empty-workshops"><EmptyState title="Belum ada workshop" detail="Buat workshop baru untuk mulai mengelola jadwal dan peserta." /></section>}</div>{show && <Modal title="Tambah workshop" onClose={() => setShow(false)}><form className="modal-form" onSubmit={save}><label>Nama workshop<input required maxLength={150} value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} /></label><label>Produk workshop<input maxLength={150} value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} /></label><label>Tanggal<input type="date" required value={form.tanggal} onChange={(e) => setForm({ ...form, tanggal: e.target.value })} /></label><label>Lokasi<input maxLength={200} value={form.lokasi} onChange={(e) => setForm({ ...form, lokasi: e.target.value })} /></label><label>Harga (opsional)<input type="number" min="0" step="1000" value={form.harga} onChange={(e) => setForm({ ...form, harga: e.target.value })} /></label><div className="modal-actions"><button type="button" className="button secondary" onClick={() => setShow(false)}>Batal</button><button className="button primary" disabled={busy}>{busy ? 'Menyimpan…' : 'Simpan workshop'}</button></div></form></Modal>}</> }
+function WorkshopsPage({ profile }: { profile: Profile }) {
+  const [workshops, setWorkshops] = useState<Workshop[]>([])
+  const [query, setQuery] = useState('')
+  const [notice, setNotice] = useState('')
+  const [show, setShow] = useState(false)
+  const [editing, setEditing] = useState<Workshop | null>(null)
+  const [form, setForm] = useState({ nama: '', product: '', tanggal: '', lokasi: '', harga: '' })
+  const [busy, setBusy] = useState(false)
+  const isAdmin = profile.role === 'admin'
+  const reload = async () => {
+    if (!supabase) return
+    const { data } = await supabase.from('workshops').select('*').order('tanggal', { ascending: false })
+    setWorkshops(data ?? [])
+  }
+  useEffect(() => { void reload() }, [])
+  const startAdd = () => { setEditing(null); setForm({ nama: '', product: '', tanggal: '', lokasi: '', harga: '' }); setShow(true) }
+  const startEdit = (workshop: Workshop) => {
+    setEditing(workshop)
+    setForm({ nama: workshop.nama, product: workshop.product, tanggal: workshop.tanggal, lokasi: workshop.lokasi, harga: workshop.harga?.toString() ?? '' })
+    setShow(true)
+  }
+  const save = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!supabase) return
+    setBusy(true)
+    const payload = { ...form, harga: form.harga ? Number(form.harga) : null }
+    const result = editing
+      ? await supabase.from('workshops').update(payload).eq('id', editing.id)
+      : await supabase.from('workshops').insert(payload)
+    setBusy(false)
+    if (result.error) setNotice(result.error.message)
+    else { setNotice(editing ? 'Workshop berhasil diperbarui.' : 'Workshop berhasil ditambahkan.'); setShow(false); void reload() }
+  }
+  const rows = workshops.filter((row) => `${row.nama} ${row.product} ${row.lokasi}`.toLowerCase().includes(query.toLowerCase()))
+  return <>
+    <div className="page-heading"><div><span className="eyebrow">RUANG UNTUK BERKREASI</span><h1>Workshop</h1><p>Atur jadwal, produk, lokasi, dan biaya workshop.</p></div><button className="button primary" onClick={startAdd}><Plus size={17} /> Tambah workshop</button></div>
+    {notice && <div className="alert info">{notice}<button className="alert-close" onClick={() => setNotice('')}><X size={15} /></button></div>}
+    <div className="search-box list-search"><Search size={16} /><input placeholder="Cari workshop, produk, lokasi…" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+    <div className="workshop-grid">
+      {rows.map((row, index) => <article className="panel workshop-card" key={row.id}><div className={`workshop-art art-${index % 4}`}><span>{['✳', '◉', '✿', '✦'][index % 4]}</span><span className="art-label">WORKSHOP DIZY</span></div><div className="workshop-card-body"><span className="workshop-date"><CalendarDays size={14} /> {formatDate(row.tanggal)}</span><h2>{row.nama}</h2><p>{row.product || 'Produk belum diatur'}</p><div className="workshop-meta"><span>{row.lokasi || 'Lokasi belum diatur'}</span><b>{rupiah(row.harga)}</b></div><div className="workshop-actions"><button className="text-action" onClick={() => startEdit(row)}>Ubah</button>{isAdmin && <button className="text-action danger-action" onClick={async () => { if (!supabase || !window.confirm(`Hapus workshop ${row.nama}?`)) return; const { error } = await supabase.from('workshops').delete().eq('id', row.id); if (error) setNotice(error.message); else { setNotice('Workshop berhasil dihapus.'); void reload() } }}>Hapus</button>}</div></div></article>)}
+      {!rows.length && <section className="panel empty-workshops"><EmptyState title="Belum ada workshop" detail="Buat workshop baru untuk mulai mengelola jadwal dan peserta." /></section>}
+    </div>
+    {show && <Modal title={editing ? 'Ubah workshop' : 'Tambah workshop'} onClose={() => setShow(false)}><form className="modal-form" onSubmit={save}><label>Nama workshop<input required maxLength={150} value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} /></label><label>Produk workshop<input maxLength={150} value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} /></label><label>Tanggal<input type="date" required value={form.tanggal} onChange={(e) => setForm({ ...form, tanggal: e.target.value })} /></label><label>Lokasi<input maxLength={200} value={form.lokasi} onChange={(e) => setForm({ ...form, lokasi: e.target.value })} /></label><label>Harga (opsional)<input type="number" min="0" step="1000" value={form.harga} onChange={(e) => setForm({ ...form, harga: e.target.value })} /></label><div className="modal-actions"><button type="button" className="button secondary" onClick={() => setShow(false)}>Batal</button><button className="button primary" disabled={busy}>{busy ? 'Menyimpan…' : editing ? 'Simpan perubahan' : 'Simpan workshop'}</button></div></form></Modal>}
+  </>
+}
 
 function ImportPage() {
   const [rows, setRows] = useState<ImportRow[]>([])
@@ -287,60 +331,233 @@ function ImportPage() {
   </>
 }
 
-function WhatsAppPage({ profile }: { profile: Profile }) { const { customers, loading } = useCustomers(); const [templates, setTemplates] = useState<{ id: string; nama: string; isi: string }[]>([]); const [templateId, setTemplateId] = useState(''); const [queue, setQueue] = useState<Customer[]>([]); const [sent, setSent] = useState<string[]>([]); const [notice, setNotice] = useState(''); const [custom, setCustom] = useState(''); const [lastAction, setLastAction] = useState(0); const [savingTemplate, setSavingTemplate] = useState(false); useEffect(() => { const load = async () => { if (!supabase) return; const { data } = await supabase.from('message_templates').select('*').order('nama'); setTemplates(data ?? []); if (data?.length) setTemplateId(data[0].id) }; void load() }, []); const selected = templates.find((item) => item.id === templateId); const eligible = customers.filter((item) => item.consent_whatsapp); const preview = (customer: Customer) => (selected?.isi ?? custom).replaceAll('{nama}', customer.nama).replaceAll('{workshop}', 'workshop pilihanmu').replaceAll('{tanggal}', 'tanggal workshop').replaceAll('{lokasi}', 'lokasi workshop'); const buildQueue = () => { const noConsent = customers.length - eligible.length; setQueue(eligible); setSent([]); setNotice(`${eligible.length} pelanggan dengan persetujuan masuk antrean.${noConsent ? ` ${noConsent} pelanggan tanpa persetujuan dikecualikan.` : ''}`) }; const openWhatsApp = (customer: Customer) => { const now = currentTimeMs(); if (now - lastAction < 3000) { setNotice('Tunggu beberapa detik sebelum membuka pesan berikutnya.'); return } setLastAction(now); window.open(`https://wa.me/${customer.phone_e164}?text=${encodeURIComponent(preview(customer))}`, '_blank', 'noopener,noreferrer') }; const markSent = async (customer: Customer) => { if (!supabase) return; const { error } = await supabase.from('message_log').insert({ customer_id: customer.id, template_id: selected?.id ?? null, dikirim_oleh: profile.id, status: 'terkirim' }); if (error) setNotice(error.message); else setSent([...sent, customer.id]) }; const createTemplate = async () => { if (!supabase || !custom.trim()) return; setSavingTemplate(true); const { data, error } = await supabase.from('message_templates').insert({ nama: 'Template baru', isi: custom.trim() }).select('*').single(); setSavingTemplate(false); if (error) setNotice(error.message); else { setTemplates([...templates, data]); setTemplateId(data.id); setNotice('Template berhasil disimpan.') } }; const noConsent = customers.length - eligible.length; return <><div className="page-heading"><div><span className="eyebrow">SAPAAN YANG LEBIH PERSONAL</span><h1>WhatsApp</h1><p>Siapkan pesan, tinjau penerima, dan kirim satu per satu.</p></div><span className="manual-pill"><i /> Pengiriman manual</span></div><div className="whatsapp-layout"><section className="panel message-editor"><div className="panel-head"><div><h2>Susun pesan</h2><p>Gunakan variabel agar pesan terasa personal.</p></div><span className="step-number"><MessageCircle size={16} /></span></div><label>Template pesan<select value={templateId} onChange={(e) => setTemplateId(e.target.value)}><option value="">Tulis pesan baru</option>{templates.map((item) => <option key={item.id} value={item.id}>{item.nama}</option>)}</select></label><label>Isi pesan<textarea maxLength={1200} value={selected?.isi ?? custom} onChange={(e) => setCustom(e.target.value)} placeholder="Halo {nama}, kami ingin mengundangmu…" /></label><div className="variable-chips">{['{nama}', '{workshop}', '{tanggal}', '{lokasi}'].map((token) => <button key={token} onClick={() => setCustom(`${selected?.isi ?? custom}${token}`)}>{token}</button>)}</div><button className="button secondary" disabled={!custom.trim() || savingTemplate} onClick={() => void createTemplate()}><Plus size={15} /> Simpan sebagai template</button><div className="message-preview"><span className="preview-label">PRATINJAU PESAN</span><div className="preview-bubble">{preview(eligible[0] ?? { nama: 'Nama pelanggan' } as Customer) || 'Pesanmu akan tampil di sini.'}<small>sekarang <Check size={12} /></small></div></div></section><section className="panel recipient-panel"><div className="panel-head"><div><h2>Penerima pesan</h2><p>Antrean berdasarkan persetujuan WhatsApp.</p></div><span className="recipient-number">{eligible.length}</span></div><div className="consent-alert"><ShieldCheck size={19} /><span><b>Persetujuan dijaga</b><small>{noConsent} pelanggan tanpa persetujuan tidak akan masuk antrean.</small></span></div><div className="recipient-summary"><span>Pelanggan yang memenuhi syarat</span><b>{eligible.length} orang</b></div><button className="button primary full" onClick={buildQueue} disabled={!eligible.length || !((selected?.isi ?? custom).trim())}><MessageCircle size={16} /> Buat antrean kirim</button>{notice && <div className="alert info">{notice}</div>}{queue.length > 0 && <div className="queue-list">{queue.map((customer) => <div className="queue-row" key={customer.id}><span className="table-avatar">{customer.nama.slice(0, 1)}</span><span className="queue-name"><b>{customer.nama}</b><small>+{customer.phone_e164}</small></span>{sent.includes(customer.id) ? <span className="status-pill status-green"><Check size={12} /> Tercatat</span> : <div className="queue-actions"><button className="button whatsapp-button" onClick={() => openWhatsApp(customer)}><MessageCircle size={14} /> Kirim</button><button className="icon-button" title="Tandai terkirim" onClick={() => void markSent(customer)}><Check size={17} /></button></div>}</div>)}</div>}<p className="tiny-note">Pengiriman dibuka satu per satu melalui WhatsApp. Beri jeda, pastikan pesan relevan, dan patuhi permintaan berhenti.</p></section></div>{loading && <div className="loading-state">Memuat daftar penerima…</div>}</> }
+function WhatsAppPage({ profile }: { profile: Profile }) {
+  const { customers, loading } = useCustomers()
+  const [senderNumber, setSenderNumber] = useState('')
+  const [templates, setTemplates] = useState<{ id: string; nama: string; isi: string; poster_url?: string | null }[]>([])
+  const [templateId, setTemplateId] = useState('')
+  const [templateName, setTemplateName] = useState('')
+  const [custom, setCustom] = useState('')
+  const [posterFile, setPosterFile] = useState<File | null>(null)
+  const [posterPreview, setPosterPreview] = useState('')
+  const [queue, setQueue] = useState<Customer[]>([])
+  const [sent, setSent] = useState<string[]>([])
+  const [notice, setNotice] = useState('')
+  const [lastAction, setLastAction] = useState(0)
+  const [savingTemplate, setSavingTemplate] = useState(false)
+  const selected = templates.find((item) => item.id === templateId)
+
+  useEffect(() => {
+    const client = supabase
+    if (!client) return
+    let active = true
+    const load = async () => {
+      const [templateResult, settingsResult] = await Promise.all([
+        client.from('message_templates').select('*').order('nama'),
+        client.from('app_settings').select('whatsapp_number').eq('id', true).single(),
+      ])
+      if (!active) return
+      setTemplates(templateResult.data ?? [])
+      if (templateResult.data?.length) setTemplateId(templateResult.data[0].id)
+      setSenderNumber(settingsResult.data?.whatsapp_number ?? '')
+      if (templateResult.error) setNotice(`Template tidak dapat dimuat: ${templateResult.error.message}`)
+    }
+    void load()
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    setCustom(selected?.isi ?? '')
+    setTemplateName(selected?.nama ?? '')
+    setPosterFile(null)
+    setNotice('')
+  }, [selected])
+
+  useEffect(() => {
+    if (!posterFile) { setPosterPreview(''); return }
+    const url = URL.createObjectURL(posterFile)
+    setPosterPreview(url)
+    return () => URL.revokeObjectURL(url)
+  }, [posterFile])
+
+  const eligible = customers.filter((customer) => customer.consent_whatsapp)
+  const noConsent = customers.length - eligible.length
+  const preview = (customer: Customer) => custom
+    .replaceAll('{nama}', customer.nama)
+    .replaceAll('{workshop}', 'workshop pilihanmu')
+    .replaceAll('{tanggal}', 'tanggal workshop')
+    .replaceAll('{lokasi}', 'lokasi workshop')
+
+  const buildQueue = () => {
+    setQueue(eligible)
+    setSent([])
+    setNotice(`${eligible.length} pelanggan dengan persetujuan masuk antrean.${noConsent ? ` ${noConsent} pelanggan tanpa persetujuan dikecualikan.` : ''}`)
+  }
+
+  const openWhatsApp = async (customer: Customer) => {
+    const now = currentTimeMs()
+    if (now - lastAction < 3000) { setNotice('Tunggu beberapa detik sebelum membuka pesan berikutnya.'); return }
+    setLastAction(now)
+    const chatWindow = window.open(`https://wa.me/${customer.phone_e164}?text=${encodeURIComponent(preview(customer))}`, '_blank')
+    if (!chatWindow) { setNotice('Browser memblokir jendela WhatsApp. Izinkan pop-up untuk situs ini lalu coba lagi.'); return }
+    chatWindow.opener = null
+    const posterUrl = posterFile ? posterPreview : selected?.poster_url
+    if (!posterUrl) { setNotice(`Chat untuk ${customer.nama} dibuka dengan pesan terisi. Periksa lalu tekan Kirim di WhatsApp.`); return }
+    try {
+      const response = await fetch(posterUrl)
+      if (!response.ok) throw new Error('Poster tidak dapat diunduh.')
+      const blob = posterFile ?? await response.blob()
+      const downloadUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = 'poster-dizy.png'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000)
+      setNotice(`Chat untuk ${customer.nama} sudah dibuka dan poster diunduh. Lampirkan poster-dizy.png di WhatsApp lalu tekan Kirim.`)
+    } catch {
+      setNotice('Chat WhatsApp sudah dibuka, tetapi poster gagal diunduh. Coba unduh ulang posternya.')
+    }
+  }
+
+  const markSent = async (customer: Customer) => {
+    if (!supabase) return
+    const { error } = await supabase.from('message_log').insert({ customer_id: customer.id, template_id: selected?.id ?? null, dikirim_oleh: profile.id, status: 'terkirim' })
+    if (error) setNotice(`Pesan tidak dapat dicatat: ${error.message}`)
+    else setSent((previous) => [...previous, customer.id])
+  }
+
+  const createTemplate = async () => {
+    if (!supabase || !custom.trim()) return
+    setSavingTemplate(true)
+    let posterUrl: string | null = selected?.poster_url ?? null
+    if (posterFile) {
+      if (posterFile.type !== 'image/png' || posterFile.size > 5 * 1024 * 1024) {
+        setSavingTemplate(false)
+        setNotice('Poster harus PNG dan ukurannya maksimal 5 MB.')
+        return
+      }
+      const path = `${crypto.randomUUID()}.png`
+      const upload = await supabase.storage.from('whatsapp-posters').upload(path, posterFile, { contentType: 'image/png', upsert: false })
+      if (upload.error) { setSavingTemplate(false); setNotice(`Poster gagal diunggah: ${upload.error.message}`); return }
+      posterUrl = supabase.storage.from('whatsapp-posters').getPublicUrl(path).data.publicUrl
+    }
+    const { data, error } = await supabase.from('message_templates').insert({ nama: templateName.trim() || 'Template baru', isi: custom.trim(), poster_url: posterUrl }).select('*').single()
+    setSavingTemplate(false)
+    if (error) { setNotice(`Template gagal disimpan: ${error.message}`); return }
+    setTemplates((previous) => [...previous, data])
+    setTemplateId(data.id)
+    setNotice(posterUrl ? 'Template dan poster PNG berhasil disimpan.' : 'Template berhasil disimpan.')
+  }
+
+  return <>
+    <div className="page-heading"><div><span className="eyebrow">SAPAAN YANG LEBIH PERSONAL</span><h1>WhatsApp</h1><p>Siapkan pesan, tinjau penerima, dan kirim satu per satu.</p></div><span className="manual-pill"><i /> Pengiriman manual</span></div>
+    <section className="panel wa-sender-panel"><div><b>WhatsApp pengirim: {senderNumber ? `+${senderNumber}` : 'belum diatur'}</b><p>Untuk mengirim dari nomor ini, tautkan akun WhatsApp pada perangkat melalui QR.</p></div><button className="button secondary" onClick={() => window.open('https://web.whatsapp.com/', '_blank', 'noopener,noreferrer')}>Buka WhatsApp Web</button><small>Di ponsel: WhatsApp → Perangkat tertaut → Tautkan perangkat → pindai QR.</small></section>
+    <div className="whatsapp-layout">
+      <section className="panel message-editor">
+        <div className="panel-head"><div><h2>Susun pesan</h2><p>Gunakan variabel agar pesan terasa personal.</p></div><span className="step-number"><MessageCircle size={16} /></span></div>
+        <label>Template pesan<select value={templateId} onChange={(event) => setTemplateId(event.target.value)}><option value="">Buat template baru</option>{templates.map((item) => <option key={item.id} value={item.id}>{item.nama}</option>)}</select></label>
+        <label>Nama template<input maxLength={120} value={templateName} onChange={(event) => setTemplateName(event.target.value)} placeholder="Contoh: Undangan workshop" /></label>
+        <label>Isi pesan<textarea maxLength={1200} value={custom} onChange={(event) => setCustom(event.target.value)} placeholder="Halo {nama}, kami ingin mengundangmu…" /></label>
+        <label className="poster-upload">Poster PNG (maks. 5 MB)<input type="file" accept="image/png,.png" onChange={(event) => { const file = event.target.files?.[0] ?? null; if (file && (file.type !== 'image/png' || file.size > 5 * 1024 * 1024)) { setNotice('Pilih file PNG maksimal 5 MB.'); event.target.value = ''; return } setPosterFile(file); setNotice(file ? 'Poster siap digunakan. Simpan template untuk menyimpan perubahan.' : '') }} /></label>
+        {(posterPreview || selected?.poster_url) && <div className="poster-preview"><img src={posterPreview || selected?.poster_url || ''} alt="Pratinjau poster WhatsApp" /></div>}
+        <div className="variable-chips">{['{nama}', '{workshop}', '{tanggal}', '{lokasi}'].map((token) => <button type="button" key={token} onClick={() => setCustom((value) => `${value}${token}`)}>{token}</button>)}</div>
+        <button className="button secondary" disabled={!custom.trim() || savingTemplate} onClick={() => void createTemplate()}><Plus size={15} /> {savingTemplate ? 'Menyimpan…' : 'Simpan sebagai template baru'}</button>
+        <div className="message-preview"><span className="preview-label">PRATINJAU PESAN</span><div className="preview-bubble">{preview(eligible[0] ?? { nama: 'Nama pelanggan' } as Customer) || 'Pesanmu akan tampil di sini.'}<small>sekarang <Check size={12} /></small></div></div>
+      </section>
+      <section className="panel recipient-panel">
+        <div className="panel-head"><div><h2>Penerima pesan</h2><p>Antrean berdasarkan persetujuan WhatsApp.</p></div><span className="recipient-number">{eligible.length}</span></div>
+        <div className="consent-alert"><ShieldCheck size={19} /><span><b>Persetujuan dijaga</b><small>{noConsent} pelanggan tanpa persetujuan tidak akan masuk antrean.</small></span></div>
+        <div className="recipient-summary"><span>Pelanggan yang memenuhi syarat</span><b>{eligible.length} orang</b></div>
+        <button className="button primary full" onClick={buildQueue} disabled={!eligible.length || !custom.trim()}><MessageCircle size={16} /> Buat antrean kirim</button>
+        {notice && <div className="alert info">{notice}</div>}
+        {queue.length > 0 && <div className="queue-list">{queue.map((customer) => <div className="queue-row" key={customer.id}><span className="table-avatar">{customer.nama.slice(0, 1)}</span><span className="queue-name"><b>{customer.nama}</b><small>+{customer.phone_e164}</small></span>{sent.includes(customer.id) ? <span className="status-pill status-green"><Check size={12} /> Tercatat</span> : <div className="queue-actions"><button className="button whatsapp-button" onClick={() => void openWhatsApp(customer)}><MessageCircle size={14} /> Kirim</button><button className="icon-button" title="Tandai terkirim" onClick={() => void markSent(customer)}><Check size={17} /></button></div>}</div>)}</div>}
+        <p className="tiny-note">WhatsApp terbuka satu per satu. Periksa pesan dan lampirkan poster yang diunduh sebelum mengirim. Pastikan pelanggan menyetujui pesan.</p>
+      </section>
+    </div>
+    {loading && <div className="loading-state">Memuat daftar penerima…</div>}
+  </>
+}
 
 function SettingsPage({ profile }: { profile: Profile }) {
   const [year, setYear] = useState(new Date().getFullYear())
   const [mode, setMode] = useState<'tahun_kalender' | '12_bulan_terakhir'>('tahun_kalender')
+  const [whatsappNumber, setWhatsappNumber] = useState('6285179578373')
   const [notice, setNotice] = useState('')
   const [team, setTeam] = useState<Profile[]>([])
   const isAdmin = profile.role === 'admin'
+
   useEffect(() => {
+    const client = supabase
+    if (!client) return
+    let active = true
     const load = async () => {
-      if (!supabase) return
       const [settingResult, profileResult] = await Promise.all([
-        supabase.from('app_settings').select('tahun_status,mode_status').eq('id', true).single(),
-        supabase.from('profiles').select('id,nama,role').order('nama'),
+        client.from('app_settings').select('tahun_status,mode_status,whatsapp_number').eq('id', true).single(),
+        client.from('profiles').select('id,nama,role').order('nama'),
       ])
+      if (!active) return
       if (settingResult.data) {
         setYear(settingResult.data.tahun_status)
         setMode(settingResult.data.mode_status)
+        if (settingResult.data.whatsapp_number) setWhatsappNumber(settingResult.data.whatsapp_number)
       }
+      if (profileResult.error) setNotice(`Anggota tim tidak dapat dimuat: ${profileResult.error.message}`)
       setTeam(profileResult.data ?? [])
     }
     void load()
+    return () => { active = false }
   }, [])
+
+  const normalizeSenderNumber = () => whatsappNumber.replace(/[^0-9]/g, '').replace(/^0/, '62').replace(/^8/, '628')
   const saveRules = async () => {
     if (!supabase || !isAdmin) return
     const { error } = await supabase.from('app_settings').update({ tahun_status: year, mode_status: mode }).eq('id', true)
-    setNotice(error ? `Tidak dapat menyimpan: ${error.message}` : 'Aturan status berhasil disimpan.')
+    setNotice(error ? `Tidak dapat menyimpan aturan: ${error.message}` : 'Aturan status berhasil disimpan.')
+  }
+  const saveContactSettings = async () => {
+    if (!supabase || !isAdmin) return
+    const normalized = normalizeSenderNumber()
+    if (normalized.length < 10 || normalized.length > 15) { setNotice('Nomor WhatsApp pengirim tidak valid. Gunakan format 085179578373 atau 6285179578373.'); return }
+    const { error } = await supabase.from('app_settings').update({ whatsapp_number: normalized }).eq('id', true)
+    if (!error) setWhatsappNumber(normalized)
+    setNotice(error ? `Tidak dapat menyimpan nomor: ${error.message}` : 'Nomor WhatsApp pengirim berhasil disimpan.')
   }
   const changeRole = async (member: Profile, role: Profile['role']) => {
     if (!supabase || !isAdmin) return
     const { error } = await supabase.from('profiles').update({ role }).eq('id', member.id)
-    if (error) setNotice(error.message)
-    else setTeam(team.map((row) => row.id === member.id ? { ...row, role } : row))
+    if (error) setNotice(`Role tidak dapat diperbarui: ${error.message}`)
+    else { setTeam((current) => current.map((row) => row.id === member.id ? { ...row, role } : row)); setNotice('Role anggota berhasil diperbarui.') }
   }
+
   return <>
     <div className="page-heading"><div><span className="eyebrow">ATUR RUANG KERJA</span><h1>Pengaturan</h1><p>Kelola aturan status pelanggan dan akses anggota tim.</p></div></div>
     {notice && <div className="alert info">{notice}</div>}
     <section className="panel settings-panel">
       <div className="settings-heading"><span className="settings-icon lavender"><Activity size={19} /></span><div><h2>Aturan status pelanggan</h2><p>Status dihitung otomatis dari riwayat pendaftaran workshop.</p></div></div>
       <div className="status-rules"><div><span className="status-pill status-purple">Baru</span><p>Pendaftaran pertama pada periode acuan.</p></div><div><span className="status-pill status-green">Aktif</span><p>Pernah ikut sebelum dan juga pada periode acuan.</p></div><div><span className="status-pill status-gray">Lama</span><p>Pernah ikut sebelumnya, belum pada periode acuan.</p></div><div><span className="status-pill status-peach">Belum pernah</span><p>Belum mempunyai riwayat pendaftaran.</p></div></div>
-      <div className="year-setting"><label>Periode perhitungan<select value={mode} disabled={!isAdmin} onChange={(e) => setMode(e.target.value as typeof mode)}><option value="tahun_kalender">Tahun kalender</option><option value="12_bulan_terakhir">12 bulan terakhir</option></select></label>{mode === 'tahun_kalender' && <label>Tahun acuan<input type="number" min="2000" max="2200" value={year} disabled={!isAdmin} onChange={(e) => setYear(Number(e.target.value))} /></label>}<button className="button primary" disabled={!isAdmin} onClick={() => void saveRules()}>Simpan aturan</button></div>
+      <div className="year-setting"><label>Periode perhitungan<select value={mode} disabled={!isAdmin} onChange={(event) => setMode(event.target.value as typeof mode)}><option value="tahun_kalender">Tahun kalender</option><option value="12_bulan_terakhir">12 bulan terakhir</option></select></label>{mode === 'tahun_kalender' && <label>Tahun acuan<input type="number" min="2000" max="2200" value={year} disabled={!isAdmin} onChange={(event) => setYear(Number(event.target.value))} /></label>}<button className="button primary" disabled={!isAdmin} onClick={() => void saveRules()}>Simpan aturan</button></div>
       {!isAdmin && <div className="alert info">Hanya admin yang dapat mengubah aturan status.</div>}
     </section>
     <section className="panel settings-panel">
-      <div className="settings-heading"><span className="settings-icon peach"><Users size={19} /></span><div><h2>Anggota tim</h2><p>Undang anggota dari Supabase Dashboard. Akun baru otomatis mendapat role staff.</p></div></div>
-      {isAdmin && <div className="invite-note"><b>Undangan anggota</b><p>Supabase → Authentication → Users → Invite user. Pendaftaran publik tetap dimatikan. Akun admin pertama perlu diberi role admin melalui SQL di README.</p></div>}
-      <div className="team-list">{team.map((member) => <div className="team-row" key={member.id}><span className="table-avatar">{member.nama.slice(0, 1).toUpperCase()}</span><span className="queue-name"><b>{member.nama || 'Anggota tim'}</b><small>{member.id === profile.id ? 'Akun kamu' : 'Akun terdaftar'}</small></span><select aria-label={`Peran ${member.nama}`} disabled={!isAdmin || member.id === profile.id} value={member.role} onChange={(e) => void changeRole(member, e.target.value as Profile['role'])}><option value="admin">Admin</option><option value="staff">Staff</option></select></div>)}</div>
-      {!isAdmin && <div className="alert info">Daftar anggota hanya dapat diubah admin melalui Supabase Dashboard.</div>}
+      <div className="settings-heading"><span className="settings-icon mint"><MessageCircle size={19} /></span><div><h2>Nomor WhatsApp pengirim</h2><p>Nomor akun WhatsApp yang akan dipakai saat membuka chat pelanggan.</p></div></div>
+      <div className="year-setting"><label>Nomor WhatsApp<input type="tel" inputMode="tel" value={whatsappNumber} disabled={!isAdmin} onChange={(event) => setWhatsappNumber(event.target.value)} placeholder="085179578373" /></label><button className="button primary" disabled={!isAdmin} onClick={() => void saveContactSettings()}>Simpan nomor</button></div>
+      <p className="tiny-note">Menyimpan nomor tidak menautkan akun WhatsApp secara otomatis. Tautkan perangkat melalui QR di WhatsApp Web.</p>
+      {!isAdmin && <div className="alert info">Hanya admin yang dapat mengubah nomor WhatsApp pengirim.</div>}
+    </section>
+    <section className="panel settings-panel">
+      <div className="settings-heading"><span className="settings-icon peach"><Users size={19} /></span><div><h2>Anggota tim</h2><p>Undang anggota dari Supabase Dashboard. Akun undangan mendapat role staff.</p></div></div>
+      {isAdmin && <div className="invite-note"><b>Undangan anggota</b><p>Supabase → Authentication → Users → Invite user. Pendaftaran publik tetap dimatikan.</p></div>}
+      <div className="team-list">{team.map((member) => <div className="team-row" key={member.id}><span className="table-avatar">{member.nama.slice(0, 1).toUpperCase()}</span><span className="queue-name"><b>{member.nama || 'Anggota tim'}</b><small>{member.id === profile.id ? 'Akun kamu' : 'Akun terdaftar'}</small></span><select aria-label={`Peran ${member.nama}`} disabled={!isAdmin || member.id === profile.id} value={member.role} onChange={(event) => void changeRole(member, event.target.value as Profile['role'])}><option value="admin">Admin</option><option value="staff">Staff</option></select></div>)}</div>
     </section>
     <section className="panel settings-panel"><div className="settings-heading"><span className="settings-icon mint"><ShieldCheck size={19} /></span><div><h2>Keamanan data</h2><p>Row Level Security memastikan hanya anggota tim yang terdaftar dapat mengakses data.</p></div></div><div className="security-list"><span><Check size={15} /> RLS aktif di tabel CRM</span><span><Check size={15} /> Pendaftaran publik dinonaktifkan</span><span><Check size={15} /> Hanya admin dapat mengubah role</span></div></section>
   </>
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) { return <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}><section className="modal" role="dialog" aria-modal="true" aria-label={title}><div className="modal-title"><h2>{title}</h2><button className="icon-button" onClick={onClose} aria-label="Tutup"><X size={19} /></button></div>{children}</section></div> }
+function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><section className="modal" role="dialog" aria-modal="true" aria-label={title}><div className="modal-title"><h2>{title}</h2><button className="icon-button" onClick={onClose} aria-label="Tutup"><X size={19} /></button></div>{children}</section></div>
+}
 
 function Root() {
   const [session, setSession] = useState<{ user: { id: string; email?: string } } | null>(null)
@@ -349,25 +566,19 @@ function Root() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [profileLoadedFor, setProfileLoadedFor] = useState('')
   useEffect(() => {
-    if (!supabase) { setAuthReady(true); return }
+    const client = supabase
+    if (!client) { setAuthReady(true); return }
     let active = true
-    void supabase.auth.getSession().then(({ data }) => {
-      if (active) { setSession(data.session); setAuthReady(true) }
-    })
-    const { data: listener } = supabase.auth.onAuthStateChange((event, current) => {
-      setSession(current)
-      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true)
-    })
+    void client.auth.getSession().then(({ data }) => { if (active) { setSession(data.session); setAuthReady(true) } })
+    const { data: listener } = client.auth.onAuthStateChange((event, current) => { setSession(current); if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true) })
     return () => { active = false; listener.subscription.unsubscribe() }
   }, [])
   useEffect(() => {
-    if (!supabase || !session) return
+    const client = supabase
+    if (!client || !session) return
     let active = true
-    void supabase.from('profiles').select('id,nama,role').eq('id', session.user.id).maybeSingle().then(({ data, error }) => {
-      if (active) {
-        setProfile(!error && data ? data as Profile : null)
-        setProfileLoadedFor(session.user.id)
-      }
+    void client.from('profiles').select('id,nama,role').eq('id', session.user.id).maybeSingle().then(({ data, error }) => {
+      if (active) { setProfile(!error && data ? data as Profile : null); setProfileLoadedFor(session.user.id) }
     })
     return () => { active = false }
   }, [session])
@@ -378,8 +589,7 @@ function Root() {
   }
   const requestPasswordReset = async (email: string) => {
     if (!supabase) throw new Error('Supabase belum dikonfigurasi.')
-    const redirectTo = `${window.location.origin}${window.location.pathname}`
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo })
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${window.location.pathname}` })
     if (error) throw error
   }
   const updatePassword = async (password: string) => {
@@ -387,10 +597,7 @@ function Root() {
     const { error } = await supabase.auth.updateUser({ password })
     if (error) throw error
   }
-  const completePasswordRecovery = () => {
-    setPasswordRecovery(false)
-    window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`)
-  }
+  const completePasswordRecovery = () => { setPasswordRecovery(false); window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`) }
   const logout = async () => { await supabase?.auth.signOut() }
   if (!supabaseConfigured) return <div className="setup-screen"><div className="brand"><span className="brand-mark">d</span><span>dizy<span className="brand-dot">.</span>id</span></div><div className="setup-card"><span className="setup-symbol"><Settings size={25} /></span><span className="eyebrow">LANGKAH PERTAMA</span><h1>Hubungkan ruang kerjamu</h1><p>Aplikasi sudah siap. Buat project Supabase, lalu tambahkan URL dan anon key ke file <b>.env</b> lokal. Panduan lengkap tersedia di README.</p><div className="setup-check"><Check size={16} /> File konfigurasi rahasia diabaikan Git</div><div className="setup-check"><Check size={16} /> Key service_role tidak digunakan frontend</div></div><span className="setup-foot">dizy.id · CRM untuk komunitas kreatif</span></div>
   if (!authReady || (session && !passwordRecovery && profileLoadedFor !== session.user.id)) return <div className="loading-screen">Memuat ruang kerja dizy.id…</div>

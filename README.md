@@ -97,9 +97,13 @@ Normalisasi nomor yang diterapkan: nomor `08…` menjadi `628…`, nomor `8…` 
 
 1. Catat persetujuan WhatsApp pelanggan secara benar. Hanya pelanggan dengan `consent_whatsapp = true` yang masuk antrean.
 2. Buat/pilih template dan tinjau pratinjau. Variabel yang dikenali: `{nama}`, `{workshop}`, `{tanggal}`, `{lokasi}`.
-3. Buat antrean; tekan **Kirim** untuk membuka `wa.me` dengan pesan terisi.
+3. Buat antrean; tekan **Kirim** untuk membuka `wa.me` dengan pesan terisi. Jika WhatsApp pengirim belum tertaut di perangkat/browser, pilih **Tautkan perangkat** di aplikasi WhatsApp lalu scan QR.
 4. Kirim dari aplikasi WhatsApp sendiri, lalu pilih **Tandai terkirim** agar masuk ke riwayat pesan.
 5. Tindakan membuka chat diberi jeda minimal tiga detik. Tetap kirim secara wajar, relevan, dan hormati permintaan berhenti.
+
+Setiap template dapat menyimpan poster PNG (maksimum 5 MB) di Supabase Storage. Tombol **Kirim** membuka chat dengan teks terisi dan mengunduh poster agar dapat dilampirkan manual. Periksa isi pesan, lampirkan poster di chat, lalu tekan **Kirim** di WhatsApp. `wa.me` sendiri tidak dapat mengirim gambar atau mengirim pesan otomatis.
+
+Atur nomor pengirim di **Pengaturan → Nomor WhatsApp pengirim**. Nomor yang diatur hanya informasi/identitas tim—nomor tersebut tidak otomatis menghubungkan akun WhatsApp. Hubungkan akun di aplikasi WhatsApp di ponsel atau perangkat tertaut.
 
 Pengiriman otomatis melalui WhatsApp Business Cloud API **belum diaktifkan**. Jika dibangun pada tahap berikutnya, token hanya boleh disimpan sebagai secret pada fungsi server-side, bukan pada frontend.
 
